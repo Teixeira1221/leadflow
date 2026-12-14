@@ -1,0 +1,22 @@
+[project]
+name = "leadflow"
+version = "1.0.0"
+description = "Capture contact-form leads from any website, alert your team on Telegram, Discord or email, and auto-reply to the customer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Gabriel Teixeira" }]
+dependencies = ["Flask>=3.0"]
+
+[project.scripts]
+leadflow = "leadflow.cli:main"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

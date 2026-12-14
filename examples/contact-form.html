@@ -1,0 +1,38 @@
+<!-- Drop this form into any website. Change the action URL to where leadflow runs. -->
+<form id="contact" action="https://leads.your-domain.pt/lead" method="post">
+  <label>Name <input name="name" required maxlength="120"></label>
+  <label>Email <input name="email" type="email" required maxlength="200"></label>
+  <label>Phone <input name="phone" type="tel" maxlength="40"></label>
+  <label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+  <!-- Spam trap: hidden from people, bots fill it in -->
+  <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <button type="submit">Send</button>
+  <p id="contact-status" role="status"></p>
+</form>
+
+<script>
+  // Optional: send without leaving the page. Without JavaScript the form still works
+  // and leadflow redirects the visitor to THANK_YOU_URL.
+  const form = document.getElementById("contact");
+  const status = document.getElementById("contact-status");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        form.reset();
+        status.textContent = "Thank you! We will get back to you soon.";
+      } else {
+        status.textContent = Object.values(data.errors || { e: data.error }).join(" ");
+      }
+    } catch {
+      status.textContent = "Something went wrong. Please try again or email us.";
+    }
+  });
+</script>
